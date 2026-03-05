@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Заболотний Михайло — Кандидат у Президенти України</title>
+  <meta name="description" content="Заболотний Михайло Віталійович — кандидат у президенти України №1. Лібертаріанець, лідер думок, бізнесмен, кахочанин.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            grotesk: ['"Space Grotesk"', 'sans-serif'],
+            inter:   ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #080808; color: #fff; overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; }
+
+    /* ── Glass ── */
+    .glass     { background: rgba(255,255,255,0.04); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); }
+    .glass-nav { background: rgba(8,8,8,0.82); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+    /* ── Amber glow ── */
+    .amber-glow       { box-shadow: 0 0 28px rgba(251,191,36,0.28); }
+    .amber-glow:hover { box-shadow: 0 0 42px rgba(251,191,36,0.42); }
+
+    /* ── Reveal ── */
+    .reveal   { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal-l { opacity: 0; transform: translateX(-34px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal-r { opacity: 0; transform: translateX(34px);  transition: opacity .6s ease, transform .6s ease; }
+    .reveal.on, .reveal-l.on, .reveal-r.on { opacity: 1; transform: none; }
+    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s} .d4{transition-delay:.4s}
+
+    /* ── Timeline dot ── */
+    .t-dot { width:11px; height:11px; border-radius:50%; background:#FBBF24; position:absolute; left:-37px; top:5px; box-shadow:0 0 10px rgba(251,191,36,0.5); }
+
+    /* ── Swiper ── */
+    .swiper { width: 100%; }
+    .swiper-slide { position: relative; }
+    .swiper-slide img { width: 100%; height: 75vh; object-fit: cover; object-position: center top; display: block; }
+    .slide-cap { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,0.65) 0%, transparent 50%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 56px; }
+    .swiper-button-prev,
+    .swiper-button-next { color: #FBBF24 !important; }
+    .swiper-button-prev::after,
+    .swiper-button-next::after { font-size: 18px !important; font-weight: 700; }
+    .swiper-pagination-bullet { background: rgba(255,255,255,0.3) !important; }
+    .swiper-pagination-bullet-active { background: #FBBF24 !important; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #080808; }
+    ::-webkit-scrollbar-thumb { background: #FBBF24; border-radius: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal,.reveal-l,.reveal-r { transition:none!important; opacity:1!important; transform:none!important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex items-center justify-between h-[68px]">
+
+      <a href="#hero" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg glass flex items-center justify-center border border-amber-400/30">
+          <span class="font-grotesk font-bold text-amber-400 text-lg leading-none">З</span>
+        </div>
+        <div>
+          <p class="font-grotesk font-semibold text-sm text-white leading-tight">Заболотний Михайло</p>
+          <p class="font-inter text-[10px] text-white/35 tracking-[0.18em] uppercase">Кандидат у Президенти</p>
+        </div>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-8">
+        <li><a href="#about"    class="font-inter text-sm text-white/45 hover:text-white transition-colors duration-200">Про мене</a></li>
+        <li><a href="#values"   class="font-inter text-sm text-white/45 hover:text-white transition-colors duration-200">Цінності</a></li>
+        <li><a href="#program"  class="font-inter text-sm text-white/45 hover:text-white transition-colors duration-200">Програма</a></li>
+        <li><a href="#business" class="font-inter text-sm text-white/45 hover:text-white transition-colors duration-200">Досвід</a></li>
+        <li><a href="#slider"   class="font-inter text-sm text-white/45 hover:text-white transition-colors duration-200">Галерея</a></li>
+      </ul>
+
+      <a href="#support" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-amber-400 text-[#080808] font-grotesk font-semibold text-sm hover:bg-amber-300 transition-all duration-200 amber-glow cursor-pointer">
+        Підтримати
+      </a>
+
+      <button id="burger" aria-label="Меню" aria-expanded="false" class="md:hidden flex flex-col gap-[5px] p-2 cursor-pointer">
+        <span class="block w-5 h-0.5 bg-white rounded transition-all duration-300"></span>
+        <span class="block w-5 h-0.5 bg-white rounded transition-all duration-300"></span>
+        <span class="block w-5 h-0.5 bg-white rounded transition-all duration-300"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mob-menu" class="hidden fixed inset-0 z-40 bg-[#080808]/97 backdrop-blur-xl flex-col items-center justify-center gap-8">
+  <a href="#about"    class="mob-lnk font-grotesk text-3xl font-semibold text-white hover:text-amber-400 transition-colors">Про мене</a>
+  <a href="#values"   class="mob-lnk font-grotesk text-3xl font-semibold text-white hover:text-amber-400 transition-colors">Цінності</a>
+  <a href="#program"  class="mob-lnk font-grotesk text-3xl font-semibold text-white hover:text-amber-400 transition-colors">Програма</a>
+  <a href="#business" class="mob-lnk font-grotesk text-3xl font-semibold text-white hover:text-amber-400 transition-colors">Досвід</a>
+  <a href="#slider"   class="mob-lnk font-grotesk text-3xl font-semibold text-white hover:text-amber-400 transition-colors">Галерея</a>
+  <a href="#support"  class="mob-lnk font-grotesk text-3xl font-semibold text-amber-400">Підтримати</a>
+</div>
+
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero" class="relative min-h-screen flex items-center overflow-hidden bg-[#080808]">
+
+  <!-- Photo on the right -->
+  <div class="absolute right-0 top-0 bottom-0 w-[52%] pointer-events-none" aria-hidden="true">
+    <img src="images/image_1.png" alt="" class="w-full h-full object-cover object-top">
+    <!-- blend left -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/55 to-transparent"></div>
+    <!-- bottom fade -->
+    <div class="absolute inset-0 bg-gradient-to-t from-[#080808]/50 to-transparent"></div>
+  </div>
+
+  <!-- Deco number -->
+  <div aria-hidden="true" class="absolute right-[8%] top-1/2 -translate-y-1/2 font-grotesk font-black select-none pointer-events-none text-white/[0.022]" style="font-size:clamp(180px,22vw,400px);line-height:1">1</div>
+
+  <!-- Content -->
+  <div class="relative z-10 w-full max-w-6xl mx-auto px-6 pt-[68px]">
+    <div class="max-w-[600px] py-20">
+
+      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass border border-amber-400/25 mb-8">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span class="font-inter text-[11px] font-semibold tracking-[0.16em] uppercase text-amber-400">Номер 1 у виборчому бюлетені</span>
+      </div>
+
+      <h1 class="font-grotesk font-bold text-white leading-[1.05] mb-2" style="font-size:clamp(46px,7vw,88px);letter-spacing:-0.025em">
+        Заболотний<br><span class="text-amber-400">Михайло</span>
+      </h1>
+      <p class="font-inter text-sm text-white/30 tracking-[0.2em] uppercase mb-7">Михайло Віталійович Заболотний</p>
+
+      <div class="flex flex-wrap gap-2 mb-8">
+        <span class="glass px-3 py-1.5 rounded font-inter text-xs text-white/55 font-medium">Лібертаріанець</span>
+        <span class="glass px-3 py-1.5 rounded font-inter text-xs text-white/55 font-medium">Лідер думок</span>
+        <span class="glass px-3 py-1.5 rounded font-inter text-xs text-white/55 font-medium">Бізнесмен</span>
+        <span class="glass px-3 py-1.5 rounded font-inter text-xs text-white/55 font-medium">Кахочанин</span>
+        <span class="glass px-3 py-1.5 rounded font-inter text-xs text-white/55 font-medium">Друг</span>
+      </div>
+
+      <p class="font-inter text-lg italic text-white/70 leading-relaxed pl-5 border-l-2 border-amber-400 max-w-lg mb-10">
+        Свобода — це не привілей. Це право кожного українця.
+      </p>
+
+      <div class="flex flex-wrap gap-4">
+        <a href="#program" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-amber-400 text-[#080808] font-grotesk font-semibold text-sm hover:bg-amber-300 transition-all duration-200 amber-glow cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Моя Програма
+        </a>
+        <a href="#about" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md glass border border-white/10 text-white font-grotesk font-semibold text-sm hover:border-white/25 transition-all duration-200 cursor-pointer">
+          Дізнатись більше
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3 mt-16 text-white/20">
+        <span class="block w-0.5 h-6 rounded bg-white/15 animate-bounce"></span>
+        <span class="font-inter text-[10px] tracking-[0.2em] uppercase">Гортати</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about" class="py-28 bg-[#0A0A0A]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <div class="reveal-l relative">
+        <div class="rounded-lg overflow-hidden relative">
+          <img src="images/image_3.png" alt="Михайло Заболотний у пшеничному полі" class="w-full h-[520px] object-cover" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/60 to-transparent pointer-events-none"></div>
+        </div>
+        <div aria-hidden="true" class="absolute -top-3 -left-3 w-20 h-20 border-t border-l border-amber-400/25 rounded-tl-lg pointer-events-none"></div>
+        <div aria-hidden="true" class="absolute -bottom-3 -right-3 w-20 h-20 border-b border-r border-amber-400/15 rounded-br-lg pointer-events-none"></div>
+        <div class="absolute -bottom-5 -right-5 glass rounded-lg px-5 py-4 border border-amber-400/25">
+          <p class="font-grotesk font-bold text-amber-400 text-2xl">№ 1</p>
+          <p class="font-inter text-[11px] text-white/40 mt-0.5">у бюлетені</p>
+        </div>
+      </div>
+
+      <div class="reveal-r">
+        <p class="font-inter text-[11px] font-semibold tracking-[0.22em] uppercase text-amber-400 mb-4">Про кандидата</p>
+        <h2 class="font-grotesk font-bold text-white mb-2" style="font-size:clamp(32px,4.5vw,54px);letter-spacing:-0.02em">
+          Михайло<br><span class="text-amber-400">Заболотний</span>
+        </h2>
+        <div class="w-12 h-0.5 bg-gradient-to-r from-amber-400 to-transparent my-6"></div>
+        <p class="font-inter text-white/55 text-[15px] leading-[1.85] mb-4">Михайло Віталійович Заболотний — підприємець, громадський лідер і борець за свободу. Народився і виріс на херсонській землі, у місті Каховка, де з перших днів навчився цінувати чесну працю та людську гідність.</p>
+        <p class="font-inter text-white/55 text-[15px] leading-[1.85]">Як лібертаріанець, він переконаний: кожна людина є господарем свого життя. Завдання держави — захищати, а не контролювати.</p>
+
+        <div class="grid grid-cols-2 gap-3 mt-8">
+          <div class="glass rounded-lg p-4 border border-white/[0.06] reveal d1">
+            <p class="font-grotesk font-bold text-amber-400 text-2xl">10+</p>
+            <p class="font-inter text-[11px] text-white/35 mt-1">Років у бізнесі</p>
+          </div>
+          <div class="glass rounded-lg p-4 border border-white/[0.06] reveal d2">
+            <p class="font-grotesk font-bold text-amber-400 text-xl">Каховка</p>
+            <p class="font-inter text-[11px] text-white/35 mt-1">Рідне місто</p>
+          </div>
+          <div class="glass rounded-lg p-4 border border-white/[0.06] reveal d3">
+            <p class="font-grotesk font-bold text-amber-400 text-2xl">№ 1</p>
+            <p class="font-inter text-[11px] text-white/35 mt-1">У виборчому бюлетені</p>
+          </div>
+          <div class="glass rounded-lg p-4 border border-white/[0.06] reveal d4">
+            <p class="font-grotesk font-bold text-amber-400 text-2xl">100%</p>
+            <p class="font-inter text-[11px] text-white/35 mt-1">За свободу</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ VALUES ══════════════ -->
+<section id="values" class="py-28 bg-[#080808]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center reveal mb-16">
+      <p class="font-inter text-[11px] font-semibold tracking-[0.22em] uppercase text-amber-400 mb-4">Мої переконання</p>
+      <h2 class="font-grotesk font-bold text-white" style="font-size:clamp(32px,4.5vw,52px);letter-spacing:-0.02em">
+        Цінності та <span class="text-amber-400">принципи</span>
+      </h2>
+      <div class="w-12 h-0.5 bg-gradient-to-r from-amber-400 to-transparent mx-auto mt-6"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="glass rounded-lg p-7 border border-white/[0.06] hover:border-amber-400/20 hover:-translate-y-1 transition-all duration-300 cursor-default reveal d1">
+        <div class="w-11 h-11 rounded-md bg-amber-400/8 border border-amber-400/20 flex items-center justify-center mb-5">
+          <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="font-grotesk font-semibold text-white text-lg mb-3">Свобода</h3>
+        <p class="font-inter text-sm text-white/45 leading-relaxed">Особиста свобода — основа будь-якого суспільства. Держава існує для людей, а не люди для держави.</p>
+      </div>
+
+      <div class="glass rounded-lg p-7 border border-white/[0.06] hover:border-amber-400/20 hover:-translate-y-1 transition-all duration-300 cursor-default reveal d2">
+        <div class="w-11 h-11 rounded-md bg-amber-400/8 border border-amber-400/20 flex items-center justify-center mb-5">
+          <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3 class="font-grotesk font-semibold text-white text-lg mb-3">Власність</h3>
+        <p class="font-inter text-sm text-white/45 leading-relaxed">Право на власність — священне. Захист приватної власності — головний обов'язок правової держави.</p>
+      </div>
+
+      <div class="glass rounded-lg p-7 border border-white/[0.06] hover:border-amber-400/20 hover:-translate-y-1 transition-all duration-300 cursor-default reveal d3">
+        <div class="w-11 h-11 rounded-md bg-amber-400/8 border border-amber-400/20 flex items-center justify-center mb-5">
+          <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3 class="font-grotesk font-semibold text-white text-lg mb-3">Відповідальність</h3>
+        <p class="font-inter text-sm text-white/45 leading-relaxed">Свобода нерозривно пов'язана з відповідальністю. Кожен відповідає за своє життя і свою громаду.</p>
+      </div>
+
+      <div class="glass rounded-lg p-7 border border-white/[0.06] hover:border-amber-400/20 hover:-translate-y-1 transition-all duration-300 cursor-default reveal d1">
+        <div class="w-11 h-11 rounded-md bg-amber-400/8 border border-amber-400/20 flex items-center justify-center mb-5">
+          <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12M12 12L4 6m8 6l8-6M4 6v12l8 4 8-4V6"/></svg>
+        </div>
+        <h3 class="font-grotesk font-semibold text-white text-lg mb-3">Верховенство права</h3>
+        <p class="font-inter text-sm text-white/45 leading-relaxed">Закон — один для всіх. Судова незалежність — не побажання, а вимога цивілізованої держави.</p>
+      </div>
+
+      <div class="glass rounded-lg p-7 border border-white/[0.06] hover:border-amber-400/20 hover:-translate-y-1 transition-all duration-300 cursor-default reveal d2">
+        <div class="w-11 h-11 rounded-md bg-amber-400/8 border border-amber-400/20 flex items-center justify-center mb-5">
+          <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3 class="font-grotesk font-semibold text-white text-lg mb-3">Вільний ринок</h3>
+        <p class="font-inter text-sm text-white/45 leading-relaxed">Дерегуляція, скорочення податків і ліквідація корупційних схем дадуть бізнесу нарешті дихати.</p>
+      </div>
+
+      <div class="glass rounded-lg p-7 border border-white/[0.06] hover:border-amber-400/20 hover:-translate-y-1 transition-all duration-300 cursor-default reveal d3">
+        <div class="w-11 h-11 rounded-md bg-amber-400/8 border border-amber-400/20 flex items-center justify-center mb-5">
+          <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+        </div>
+        <h3 class="font-grotesk font-semibold text-white text-lg mb-3">Мир та безпека</h3>
+        <p class="font-inter text-sm text-white/45 leading-relaxed">Сильна вільна Україна — найкраща гарантія миру. Союзи через взаємну повагу, а не підпорядкування.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ PROGRAM ══════════════ -->
+<section id="program" class="py-28 bg-[#0A0A0A]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal mb-16">
+      <p class="font-inter text-[11px] font-semibold tracking-[0.22em] uppercase text-amber-400 mb-4">Що я зроблю</p>
+      <h2 class="font-grotesk font-bold text-white mb-4" style="font-size:clamp(32px,4.5vw,52px);letter-spacing:-0.02em">
+        Програма <span class="text-amber-400">змін</span>
+      </h2>
+      <div class="w-12 h-0.5 bg-gradient-to-r from-amber-400 to-transparent mb-6"></div>
+      <p class="font-inter text-white/45 text-[15px] leading-relaxed max-w-xl">Конкретні кроки, які перетворять Україну на країну з низькими податками, прозорим урядом і найвищою якістю життя в регіоні.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="glass rounded-lg p-6 border border-white/[0.06] hover:border-amber-400/15 hover:-translate-y-1 transition-all duration-300 flex gap-5 reveal d1">
+        <span class="font-grotesk font-black text-5xl text-amber-400/10 leading-none shrink-0 select-none">01</span>
+        <div><h3 class="font-grotesk font-semibold text-white text-[17px] mb-2">Радикальне скорочення податків</h3><p class="font-inter text-sm text-white/45 leading-relaxed">Єдиний податок для підприємців. Зниження ПДВ. Прості правила — більше бізнесу, більше робочих місць.</p></div>
+      </div>
+      <div class="glass rounded-lg p-6 border border-white/[0.06] hover:border-amber-400/15 hover:-translate-y-1 transition-all duration-300 flex gap-5 reveal d2">
+        <span class="font-grotesk font-black text-5xl text-amber-400/10 leading-none shrink-0 select-none">02</span>
+        <div><h3 class="font-grotesk font-semibold text-white text-[17px] mb-2">Дерегуляція бізнесу</h3><p class="font-inter text-sm text-white/45 leading-relaxed">Реєстрація бізнесу за один день. Захист підприємця від свавілля чиновників і зайвих перевірок.</p></div>
+      </div>
+      <div class="glass rounded-lg p-6 border border-white/[0.06] hover:border-amber-400/15 hover:-translate-y-1 transition-all duration-300 flex gap-5 reveal d1">
+        <span class="font-grotesk font-black text-5xl text-amber-400/10 leading-none shrink-0 select-none">03</span>
+        <div><h3 class="font-grotesk font-semibold text-white text-[17px] mb-2">Незалежна судова система</h3><p class="font-inter text-sm text-white/45 leading-relaxed">Конкурсний відбір суддів. Реальна відповідальність за корупцію. Справедливий суд — базова вимога.</p></div>
+      </div>
+      <div class="glass rounded-lg p-6 border border-white/[0.06] hover:border-amber-400/15 hover:-translate-y-1 transition-all duration-300 flex gap-5 reveal d2">
+        <span class="font-grotesk font-black text-5xl text-amber-400/10 leading-none shrink-0 select-none">04</span>
+        <div><h3 class="font-grotesk font-semibold text-white text-[17px] mb-2">Прозорий уряд</h3><p class="font-inter text-sm text-white/45 leading-relaxed">Відкриті реєстри. Публічні тендери. Щорічні звіти перед громадянами. Влада підзвітна народу.</p></div>
+      </div>
+      <div class="glass rounded-lg p-6 border border-white/[0.06] hover:border-amber-400/15 hover:-translate-y-1 transition-all duration-300 flex gap-5 reveal d1">
+        <span class="font-grotesk font-black text-5xl text-amber-400/10 leading-none shrink-0 select-none">05</span>
+        <div><h3 class="font-grotesk font-semibold text-white text-[17px] mb-2">Освіта та наука</h3><p class="font-inter text-sm text-white/45 leading-relaxed">Децентралізація освіти. Ваучери для батьків. Конкуренція між школами. Вільна думка — вільні люди.</p></div>
+      </div>
+      <div class="glass rounded-lg p-6 border border-white/[0.06] hover:border-amber-400/15 hover:-translate-y-1 transition-all duration-300 flex gap-5 reveal d2">
+        <span class="font-grotesk font-black text-5xl text-amber-400/10 leading-none shrink-0 select-none">06</span>
+        <div><h3 class="font-grotesk font-semibold text-white text-[17px] mb-2">Оборона та безпека</h3><p class="font-inter text-sm text-white/45 leading-relaxed">Сильна армія — умова миру. Прозоре оборонне замовлення. Зовнішня політика на основі гідності.</p></div>
+      </div>
+      <div class="glass rounded-lg p-6 border border-white/[0.06] hover:border-amber-400/15 hover:-translate-y-1 transition-all duration-300 flex gap-5 reveal d1">
+        <span class="font-grotesk font-black text-5xl text-amber-400/10 leading-none shrink-0 select-none">07</span>
+        <div><h3 class="font-grotesk font-semibold text-white text-[17px] mb-2">Медицина для людей</h3><p class="font-inter text-sm text-white/45 leading-relaxed">Вільний вибір лікаря. Конкуренція між закладами. Прозоре фінансування. Здоров'я — право, не привілей.</p></div>
+      </div>
+      <div class="glass rounded-lg p-6 border border-white/[0.06] hover:border-amber-400/15 hover:-translate-y-1 transition-all duration-300 flex gap-5 reveal d2">
+        <span class="font-grotesk font-black text-5xl text-amber-400/10 leading-none shrink-0 select-none">08</span>
+        <div><h3 class="font-grotesk font-semibold text-white text-[17px] mb-2">Відновлення регіонів</h3><p class="font-inter text-sm text-white/45 leading-relaxed">Особлива увага постраждалим територіям. Каховщина та Херсонщина заслуговують пріоритетної підтримки.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ MISSION ══════════════ -->
+<section id="mission" class="py-28 bg-[#080808]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <div class="reveal-l">
+        <p class="font-inter text-[11px] font-semibold tracking-[0.22em] uppercase text-amber-400 mb-4">Моя місія</p>
+        <h2 class="font-grotesk font-bold text-white mb-4" style="font-size:clamp(32px,4.5vw,52px);letter-spacing:-0.02em">
+          Нова <span class="text-amber-400">Україна</span>
+        </h2>
+        <div class="w-12 h-0.5 bg-gradient-to-r from-amber-400 to-transparent mb-8"></div>
+
+        <blockquote class="glass rounded-lg p-6 border border-amber-400/15 mb-8 relative overflow-hidden">
+          <span aria-hidden="true" class="absolute top-0 left-4 font-grotesk font-black text-[80px] text-amber-400/[0.07] leading-none pointer-events-none select-none">"</span>
+          <p class="font-inter text-lg italic text-white/75 leading-relaxed relative z-10">Я йду в президенти не за владою — я йду, щоб повернути владу людям.</p>
+        </blockquote>
+
+        <div class="flex flex-col gap-3">
+          <div class="glass rounded-lg px-5 py-4 border border-white/[0.06] flex items-start gap-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-[7px] shrink-0"></span>
+            <p class="font-inter text-sm text-white/55">Зробити Україну <strong class="text-white/80 font-medium">найбільш бізнес-дружньою</strong> країною регіону за 4 роки.</p>
+          </div>
+          <div class="glass rounded-lg px-5 py-4 border border-white/[0.06] flex items-start gap-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-[7px] shrink-0"></span>
+            <p class="font-inter text-sm text-white/55">Перетворити <strong class="text-white/80 font-medium">корупцію на справжній злочин</strong> з реальними посадками.</p>
+          </div>
+          <div class="glass rounded-lg px-5 py-4 border border-white/[0.06] flex items-start gap-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-[7px] shrink-0"></span>
+            <p class="font-inter text-sm text-white/55">Відбудувати звільнені землі — <strong class="text-white/80 font-medium">рідна Каховщина</strong> знову розцвіте.</p>
+          </div>
+          <div class="glass rounded-lg px-5 py-4 border border-white/[0.06] flex items-start gap-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-[7px] shrink-0"></span>
+            <p class="font-inter text-sm text-white/55">Виховати покоління <strong class="text-white/80 font-medium">вільних, відповідальних громадян</strong>, які пишаються Україною.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-r relative">
+        <div class="rounded-lg overflow-hidden">
+          <img src="images/image_2.png" alt="Михайло Заболотний голосує на виборах президента України" class="w-full h-[500px] object-cover" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#080808]/50 to-transparent pointer-events-none rounded-lg"></div>
+        </div>
+        <div aria-hidden="true" class="absolute -inset-3 rounded-lg border border-amber-400/12 pointer-events-none"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ BUSINESS ══════════════ -->
+<section id="business" class="py-28 bg-[#0A0A0A]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal mb-16">
+      <p class="font-inter text-[11px] font-semibold tracking-[0.22em] uppercase text-amber-400 mb-4">Практичний досвід</p>
+      <h2 class="font-grotesk font-bold text-white mb-4" style="font-size:clamp(32px,4.5vw,52px);letter-spacing:-0.02em">
+        Бізнес-<span class="text-amber-400">досвід</span>
+      </h2>
+      <div class="w-12 h-0.5 bg-gradient-to-r from-amber-400 to-transparent mb-6"></div>
+      <p class="font-inter text-white/45 text-[15px] leading-relaxed max-w-xl">Я не теоретик. Підприємець, який пройшов шлях від ідеї до реального бізнесу в українських реаліях.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-16">
+      <div class="glass rounded-lg p-7 border border-white/[0.06] text-center hover:border-amber-400/20 hover:-translate-y-1 transition-all duration-300 reveal d1">
+        <div class="w-14 h-14 rounded-md bg-amber-400/8 border border-amber-400/15 flex items-center justify-center mx-auto mb-5">
+          <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3 class="font-grotesk font-semibold text-white text-lg mb-3">Підприємництво</h3>
+        <p class="font-inter text-sm text-white/45 leading-relaxed">Понад 10 років побудови та управління бізнесом в Україні. Реальний досвід боротьби з бюрократією.</p>
+      </div>
+      <div class="glass rounded-lg p-7 border border-white/[0.06] text-center hover:border-amber-400/20 hover:-translate-y-1 transition-all duration-300 reveal d2">
+        <div class="w-14 h-14 rounded-md bg-amber-400/8 border border-amber-400/15 flex items-center justify-center mx-auto mb-5">
+          <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="font-grotesk font-semibold text-white text-lg mb-3">Лідерство</h3>
+        <p class="font-inter text-sm text-white/45 leading-relaxed">Команди, проєкти, рішення під тиском. Відповідальність за людей і результат — не на папері.</p>
+      </div>
+      <div class="glass rounded-lg p-7 border border-white/[0.06] text-center hover:border-amber-400/20 hover:-translate-y-1 transition-all duration-300 reveal d3">
+        <div class="w-14 h-14 rounded-md bg-amber-400/8 border border-amber-400/15 flex items-center justify-center mx-auto mb-5">
+          <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <h3 class="font-grotesk font-semibold text-white text-lg mb-3">Стратегія</h3>
+        <p class="font-inter text-sm text-white/45 leading-relaxed">Мислю цифрами, результатами та довгостроковими наслідками, а не популістськими гаслами.</p>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <h3 class="font-grotesk font-semibold text-2xl text-white mb-8">Шлях до <span class="text-amber-400">сьогодні</span></h3>
+      <div class="relative pl-10 border-l border-white/[0.07]">
+        <div class="relative mb-8"><div class="t-dot"></div><p class="font-inter text-[11px] font-semibold text-amber-400 tracking-[0.18em] uppercase mb-1">Початок</p><h4 class="font-grotesk font-semibold text-white mb-1">Перший бізнес</h4><p class="font-inter text-sm text-white/40">Старт підприємницької діяльності в рідній Каховці. Перші уроки того, як держава заважає чесному бізнесу.</p></div>
+        <div class="relative mb-8"><div class="t-dot"></div><p class="font-inter text-[11px] font-semibold text-amber-400 tracking-[0.18em] uppercase mb-1">Зростання</p><h4 class="font-grotesk font-semibold text-white mb-1">Розширення та масштаб</h4><p class="font-inter text-sm text-white/40">Вихід на регіональний рівень. Робочі місця, партнерства, внесок в економіку Херсонщини.</p></div>
+        <div class="relative mb-8"><div class="t-dot"></div><p class="font-inter text-[11px] font-semibold text-amber-400 tracking-[0.18em] uppercase mb-1">Лідерство думок</p><h4 class="font-grotesk font-semibold text-white mb-1">Громадська активність</h4><p class="font-inter text-sm text-white/40">Публічні виступи, лібертаріанські ідеї, формування спільноти людей, які хочуть вільної України.</p></div>
+        <div class="relative"><div class="t-dot"></div><p class="font-inter text-[11px] font-semibold text-amber-400 tracking-[0.18em] uppercase mb-1">Сьогодні</p><h4 class="font-grotesk font-semibold text-white mb-1">Кандидат № 1 у президенти</h4><p class="font-inter text-sm text-white/40">Час слів закінчився. Час дій — настав. Михайло Заболотний іде будувати вільну Україну.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ ROOTS ══════════════ -->
+<section id="roots" class="py-28 bg-[#080808]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <div class="reveal-l">
+        <p class="font-inter text-[11px] font-semibold tracking-[0.22em] uppercase text-amber-400 mb-4">Коріння та ідентичність</p>
+        <h2 class="font-grotesk font-bold text-white mb-4" style="font-size:clamp(32px,4.5vw,52px);letter-spacing:-0.02em">
+          Кахочанин —<br><span class="text-amber-400">серцем</span>
+        </h2>
+        <div class="w-12 h-0.5 bg-gradient-to-r from-amber-400 to-transparent mb-8"></div>
+        <p class="font-inter text-white/50 text-[15px] leading-relaxed mb-8">Каховка виховала мене. Ця земля дала розуміння того, що таке справжня Україна: трудолюбива, горда, непереможна. Я знаю біль нашого регіону — і знаю, як його зцілити.</p>
+        <div class="flex flex-col gap-3">
+          <div class="glass rounded-lg px-5 py-4 border border-white/[0.06] flex items-center gap-4 hover:border-amber-400/20 transition-colors duration-200">
+            <div class="w-9 h-9 rounded-md bg-amber-400/8 border border-amber-400/20 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <p class="font-inter text-sm text-white/55"><strong class="text-white/80 font-medium">Народився і виріс у Каховці</strong> — місті, яке боролось і стоїть</p>
+          </div>
+          <div class="glass rounded-lg px-5 py-4 border border-white/[0.06] flex items-center gap-4 hover:border-amber-400/20 transition-colors duration-200">
+            <div class="w-9 h-9 rounded-md bg-amber-400/8 border border-amber-400/20 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <p class="font-inter text-sm text-white/55">Знає <strong class="text-white/80 font-medium">справжню ціну свободи</strong> — не з книжок, а з власного досвіду</p>
+          </div>
+          <div class="glass rounded-lg px-5 py-4 border border-white/[0.06] flex items-center gap-4 hover:border-amber-400/20 transition-colors duration-200">
+            <div class="w-9 h-9 rounded-md bg-amber-400/8 border border-amber-400/20 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <p class="font-inter text-sm text-white/55">Відновлення <strong class="text-white/80 font-medium">Херсонщини та Каховки</strong> — особистий пріоритет</p>
+          </div>
+          <div class="glass rounded-lg px-5 py-4 border border-white/[0.06] flex items-center gap-4 hover:border-amber-400/20 transition-colors duration-200">
+            <div class="w-9 h-9 rounded-md bg-amber-400/8 border border-amber-400/20 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+            <p class="font-inter text-sm text-white/55">Справжній <strong class="text-white/80 font-medium">друг кожного кахочанина</strong> — не на камеру, а по ділу</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-r relative">
+        <div class="rounded-lg overflow-hidden">
+          <img src="images/image_4.png" alt="Михайло Заболотний — портрет" class="w-full h-[520px] object-cover" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#080808]/40 to-transparent pointer-events-none rounded-lg"></div>
+        </div>
+        <div class="absolute top-5 right-5 glass rounded-md px-4 py-3 border border-amber-400/25">
+          <p class="font-inter text-[10px] text-amber-400 font-semibold tracking-[0.18em] uppercase mb-1">Рідне місто</p>
+          <p class="font-grotesk font-semibold text-white text-sm">Каховка</p>
+          <p class="font-inter text-[11px] text-white/35">Херсонська область</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ SWIPER GALLERY ══════════════ -->
+<section id="slider" class="bg-[#0A0A0A]">
+
+  <div class="max-w-6xl mx-auto px-6 pt-28 pb-12 reveal">
+    <p class="font-inter text-[11px] font-semibold tracking-[0.22em] uppercase text-amber-400 mb-4">Фотогалерея</p>
+    <h2 class="font-grotesk font-bold text-white" style="font-size:clamp(32px,4.5vw,52px);letter-spacing:-0.02em">
+      Михайло <span class="text-amber-400">у кадрі</span>
+    </h2>
+    <div class="w-12 h-0.5 bg-gradient-to-r from-amber-400 to-transparent mt-6"></div>
+  </div>
+
+  <!-- Full-width -->
+  <div class="swiper mainSwiper pb-14">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <img src="images/image_1.png" alt="Михайло Заболотний — офіційне фото">
+        <div class="slide-cap">
+          <p class="font-inter text-sm text-white/55 tracking-[0.15em] uppercase">Офіційне фото</p>
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <img src="images/image_2.png" alt="Михайло Заболотний голосує на виборах президента України">
+        <div class="slide-cap">
+          <p class="font-inter text-sm text-white/55 tracking-[0.15em] uppercase">День виборів</p>
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <img src="images/image_3.png" alt="Михайло Заболотний у пшеничному полі — серце України">
+        <div class="slide-cap">
+          <p class="font-inter text-sm text-white/55 tracking-[0.15em] uppercase">Серце України</p>
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <img src="images/image_4.png" alt="Михайло Заболотний — чорно-білий портрет">
+        <div class="slide-cap">
+          <p class="font-inter text-sm text-white/55 tracking-[0.15em] uppercase">Портрет</p>
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <img src="images/image_5.png" alt="Михайло Заболотний — портрет у кріслі">
+        <div class="slide-cap">
+          <p class="font-inter text-sm text-white/55 tracking-[0.15em] uppercase">Рішучість</p>
+        </div>
+      </div>
+
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════ QUOTES ══════════════ -->
+<section id="quotes" class="py-28 bg-[#080808]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center reveal mb-14">
+      <p class="font-inter text-[11px] font-semibold tracking-[0.22em] uppercase text-amber-400 mb-4">Думки та переконання</p>
+      <h2 class="font-grotesk font-bold text-white" style="font-size:clamp(32px,4.5vw,52px);letter-spacing:-0.02em">
+        Слова <span class="text-amber-400">від серця</span>
+      </h2>
+      <div class="w-12 h-0.5 bg-gradient-to-r from-amber-400 to-transparent mx-auto mt-6"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="glass rounded-lg p-7 border border-white/[0.06] hover:border-amber-400/20 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden reveal d1">
+        <span aria-hidden="true" class="absolute top-0 left-4 font-grotesk font-black text-[80px] text-amber-400/[0.07] leading-none pointer-events-none select-none">"</span>
+        <p class="font-inter text-[15px] italic text-white/65 leading-relaxed mb-5 relative z-10">«Свобода — це не анархія. Це дорослий підхід до життя, коли ти сам несеш відповідальність за своє щастя і не перекладаєш його на державу.»</p>
+        <p class="font-grotesk font-semibold text-[11px] text-amber-400 tracking-[0.18em] uppercase">— Михайло Заболотний</p>
+      </div>
+      <div class="glass rounded-lg p-7 border border-white/[0.06] hover:border-amber-400/20 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden reveal d2">
+        <span aria-hidden="true" class="absolute top-0 left-4 font-grotesk font-black text-[80px] text-amber-400/[0.07] leading-none pointer-events-none select-none">"</span>
+        <p class="font-inter text-[15px] italic text-white/65 leading-relaxed mb-5 relative z-10">«Кожна гривня, яку держава забирає у підприємця — це робоче місце, яке не було створено. Кожен зайвий чиновник — гальмо для нашого зростання.»</p>
+        <p class="font-grotesk font-semibold text-[11px] text-amber-400 tracking-[0.18em] uppercase">— Михайло Заболотний</p>
+      </div>
+      <div class="glass rounded-lg p-7 border border-white/[0.06] hover:border-amber-400/20 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden reveal d1">
+        <span aria-hidden="true" class="absolute top-0 left-4 font-grotesk font-black text-[80px] text-amber-400/[0.07] leading-none pointer-events-none select-none">"</span>
+        <p class="font-inter text-[15px] italic text-white/65 leading-relaxed mb-5 relative z-10">«Я вірю в Україну не тому, що так треба. Я вірю, бо бачив, на що здатні наші люди, коли їм не заважають. Ми — одна з найталановитіших націй у світі.»</p>
+        <p class="font-grotesk font-semibold text-[11px] text-amber-400 tracking-[0.18em] uppercase">— Михайло Заболотний</p>
+      </div>
+      <div class="glass rounded-lg p-7 border border-white/[0.06] hover:border-amber-400/20 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden reveal d2">
+        <span aria-hidden="true" class="absolute top-0 left-4 font-grotesk font-black text-[80px] text-amber-400/[0.07] leading-none pointer-events-none select-none">"</span>
+        <p class="font-inter text-[15px] italic text-white/65 leading-relaxed mb-5 relative z-10">«Каховка навчила мене: коли тобі важко — ти або ламаєшся, або стаєш міцнішим. Ми — кахочани, українці — обираємо ставати міцнішими.»</p>
+        <p class="font-grotesk font-semibold text-[11px] text-amber-400 tracking-[0.18em] uppercase">— Михайло Заболотний</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ SUPPORT ══════════════ -->
+<section id="support" class="py-28 bg-[#0A0A0A] relative overflow-hidden">
+  <div aria-hidden="true" class="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-amber-400/[0.04] blur-[120px] rounded-full pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto px-6 relative z-10">
+    <div class="text-center reveal max-w-2xl mx-auto mb-14">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-amber-400/20 mb-6">
+        <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="font-inter text-[11px] font-semibold tracking-[0.16em] uppercase text-amber-400">Приєднуйся до руху</span>
+      </div>
+      <h2 class="font-grotesk font-bold text-white mb-5" style="font-size:clamp(32px,5vw,58px);letter-spacing:-0.025em">
+        Разом будуємо<br><span class="text-amber-400">вільну Україну</span>
+      </h2>
+      <p class="font-inter text-white/45 text-[15px] leading-relaxed mb-8">Зміни не відбуваються самі по собі. За кожним кроком вперед стоять люди, які вирішили: «Досить. Я змінюю це.»</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#contact" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-amber-400 text-[#080808] font-grotesk font-semibold text-sm hover:bg-amber-300 transition-all duration-200 amber-glow cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          Стати волонтером
+        </a>
+        <a href="#contact" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md glass border border-white/10 text-white font-grotesk font-semibold text-sm hover:border-white/25 transition-all duration-200 cursor-pointer">
+          Написати нам
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="glass rounded-lg p-6 border border-white/[0.06] text-center hover:border-amber-400/20 transition-all duration-300 reveal d1">
+        <div class="w-11 h-11 rounded-md bg-amber-400/8 border border-amber-400/15 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </div>
+        <h4 class="font-grotesk font-semibold text-white mb-2">Волонтерство</h4>
+        <p class="font-inter text-sm text-white/40">Організовуй зустрічі, поширюй ідеї, будуй команду змін</p>
+      </div>
+      <div class="glass rounded-lg p-6 border border-white/[0.06] text-center hover:border-amber-400/20 transition-all duration-300 reveal d2">
+        <div class="w-11 h-11 rounded-md bg-amber-400/8 border border-amber-400/15 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h4 class="font-grotesk font-semibold text-white mb-2">Підтримка</h4>
+        <p class="font-inter text-sm text-white/40">Кожна гривня — крок до вільної та справедливої України</p>
+      </div>
+      <div class="glass rounded-lg p-6 border border-white/[0.06] text-center hover:border-amber-400/20 transition-all duration-300 reveal d3">
+        <div class="w-11 h-11 rounded-md bg-amber-400/8 border border-amber-400/15 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </div>
+        <h4 class="font-grotesk font-semibold text-white mb-2">Поширення</h4>
+        <p class="font-inter text-sm text-white/40">Розповідай друзям, будь голосом свободи у своєму колі</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section id="contact" class="py-28 bg-[#080808]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal mb-14">
+      <p class="font-inter text-[11px] font-semibold tracking-[0.22em] uppercase text-amber-400 mb-4">Зв'язок</p>
+      <h2 class="font-grotesk font-bold text-white mb-4" style="font-size:clamp(32px,4.5vw,52px);letter-spacing:-0.02em">
+        Напишіть <span class="text-amber-400">нам</span>
+      </h2>
+      <div class="w-12 h-0.5 bg-gradient-to-r from-amber-400 to-transparent"></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+      <div class="reveal-l">
+        <h3 class="font-grotesk font-semibold text-xl text-white mb-3">Ми на зв'язку</h3>
+        <p class="font-inter text-sm text-white/45 mb-8 leading-relaxed">Маєш питання або хочеш долучитися? Відповімо кожному — тому що кожен голос має значення.</p>
+        <div class="flex flex-col gap-3">
+          <div class="glass rounded-lg px-5 py-4 border border-white/[0.06] flex items-center gap-4 hover:border-amber-400/20 transition-colors duration-200 cursor-pointer">
+            <div class="w-10 h-10 rounded-md bg-amber-400/10 border border-amber-400/20 flex items-center justify-center shrink-0">
+              <svg class="w-[18px] h-[18px] text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div><p class="font-inter text-[10px] text-white/30 font-semibold tracking-[0.18em] uppercase mb-0.5">Email</p><p class="font-inter text-sm text-white/70">info@zabolotnyi.ua</p></div>
+          </div>
+          <div class="glass rounded-lg px-5 py-4 border border-white/[0.06] flex items-center gap-4 hover:border-[#229ED9]/40 transition-colors duration-200 cursor-pointer">
+            <div class="w-10 h-10 rounded-md bg-[#229ED9]/15 border border-[#229ED9]/25 flex items-center justify-center shrink-0">
+              <svg class="w-[18px] h-[18px] text-[#229ED9]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.932z"/></svg>
+            </div>
+            <div><p class="font-inter text-[10px] text-white/30 font-semibold tracking-[0.18em] uppercase mb-0.5">Telegram</p><p class="font-inter text-sm text-white/70">@zabolotnyi_official</p></div>
+          </div>
+          <div class="glass rounded-lg px-5 py-4 border border-white/[0.06] flex items-center gap-4 hover:border-[#4267B2]/40 transition-colors duration-200 cursor-pointer">
+            <div class="w-10 h-10 rounded-md bg-[#4267B2]/15 border border-[#4267B2]/25 flex items-center justify-center shrink-0">
+              <svg class="w-[18px] h-[18px] text-[#4267B2]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </div>
+            <div><p class="font-inter text-[10px] text-white/30 font-semibold tracking-[0.18em] uppercase mb-0.5">Facebook</p><p class="font-inter text-sm text-white/70">Михайло Заболотний</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-r">
+        <div class="glass rounded-lg p-7 border border-white/[0.06]">
+          <div class="flex flex-col gap-5">
+            <div>
+              <label for="f-name" class="block font-inter text-[10px] font-semibold tracking-[0.18em] uppercase text-white/30 mb-2">Ваше ім'я</label>
+              <input type="text" id="f-name" autocomplete="name" placeholder="Іван Петренко" class="w-full bg-white/[0.04] border border-white/[0.08] rounded-md px-4 py-3 text-white text-sm font-inter placeholder-white/20 outline-none focus:border-amber-400/40 transition-colors duration-200">
+            </div>
+            <div>
+              <label for="f-email" class="block font-inter text-[10px] font-semibold tracking-[0.18em] uppercase text-white/30 mb-2">Email</label>
+              <input type="email" id="f-email" autocomplete="email" placeholder="ivan@example.com" class="w-full bg-white/[0.04] border border-white/[0.08] rounded-md px-4 py-3 text-white text-sm font-inter placeholder-white/20 outline-none focus:border-amber-400/40 transition-colors duration-200">
+            </div>
+            <div>
+              <label for="f-msg" class="block font-inter text-[10px] font-semibold tracking-[0.18em] uppercase text-white/30 mb-2">Повідомлення</label>
+              <textarea id="f-msg" rows="4" placeholder="Ваше повідомлення або пропозиція..." class="w-full bg-white/[0.04] border border-white/[0.08] rounded-md px-4 py-3 text-white text-sm font-inter placeholder-white/20 outline-none focus:border-amber-400/40 transition-colors duration-200 resize-none"></textarea>
+            </div>
+            <button id="f-submit" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-amber-400 text-[#080808] font-grotesk font-semibold text-sm hover:bg-amber-300 transition-all duration-200 amber-glow cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Надіслати
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="bg-[#050505] border-t border-white/[0.05] pt-16 pb-8">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-9 h-9 rounded-md glass border border-amber-400/30 flex items-center justify-center">
+            <span class="font-grotesk font-bold text-amber-400 text-lg leading-none">З</span>
+          </div>
+          <div>
+            <p class="font-grotesk font-semibold text-sm text-white leading-tight">Заболотний Михайло</p>
+            <p class="font-inter text-[10px] text-white/30 tracking-[0.18em] uppercase">Кандидат у Президенти</p>
+          </div>
+        </div>
+        <p class="font-inter text-sm text-white/30 leading-relaxed max-w-xs mb-6">Лібертаріанець. Бізнесмен. Кахочанин. Номер 1 у виборчому бюлетені. Будуємо вільну Україну разом.</p>
+        <div class="flex gap-2">
+          <a href="#" aria-label="Telegram"  class="w-9 h-9 glass rounded-md border border-white/[0.06] flex items-center justify-center hover:border-amber-400/30 transition-colors cursor-pointer"><svg class="w-4 h-4 text-white/40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.932z"/></svg></a>
+          <a href="#" aria-label="Facebook"  class="w-9 h-9 glass rounded-md border border-white/[0.06] flex items-center justify-center hover:border-amber-400/30 transition-colors cursor-pointer"><svg class="w-4 h-4 text-white/40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="#" aria-label="Instagram" class="w-9 h-9 glass rounded-md border border-white/[0.06] flex items-center justify-center hover:border-amber-400/30 transition-colors cursor-pointer"><svg class="w-4 h-4 text-white/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" aria-label="YouTube"   class="w-9 h-9 glass rounded-md border border-white/[0.06] flex items-center justify-center hover:border-amber-400/30 transition-colors cursor-pointer"><svg class="w-4 h-4 text-white/40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-grotesk font-semibold text-sm text-white mb-5">Навігація</h4>
+        <ul class="flex flex-col gap-3">
+          <li><a href="#about"    class="font-inter text-sm text-white/30 hover:text-white transition-colors">Про мене</a></li>
+          <li><a href="#values"   class="font-inter text-sm text-white/30 hover:text-white transition-colors">Цінності</a></li>
+          <li><a href="#program"  class="font-inter text-sm text-white/30 hover:text-white transition-colors">Програма</a></li>
+          <li><a href="#mission"  class="font-inter text-sm text-white/30 hover:text-white transition-colors">Місія</a></li>
+          <li><a href="#business" class="font-inter text-sm text-white/30 hover:text-white transition-colors">Досвід</a></li>
+          <li><a href="#slider"   class="font-inter text-sm text-white/30 hover:text-white transition-colors">Галерея</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-grotesk font-semibold text-sm text-white mb-5">Офіційно</h4>
+        <ul class="flex flex-col gap-3">
+          <li><a href="#" class="font-inter text-sm text-white/30 hover:text-white transition-colors">Передвиборча програма</a></li>
+          <li><a href="#" class="font-inter text-sm text-white/30 hover:text-white transition-colors">Фінансова звітність</a></li>
+          <li><a href="#" class="font-inter text-sm text-white/30 hover:text-white transition-colors">Прес-релізи</a></li>
+          <li><a href="#support" class="font-inter text-sm text-white/30 hover:text-white transition-colors">Підтримати</a></li>
+          <li><a href="#contact" class="font-inter text-sm text-white/30 hover:text-white transition-colors">Контакти</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-8 border-t border-white/[0.05] flex flex-wrap items-center justify-between gap-4">
+      <p class="font-inter text-xs text-white/20">© 2025 Заболотний Михайло Віталійович. Офіційна передвиборча кампанія.</p>
+      <div class="h-2.5 w-14 rounded overflow-hidden flex" aria-label="Прапор України">
+        <div class="w-1/2 bg-blue-600"></div>
+        <div class="w-1/2 bg-amber-400"></div>
+      </div>
+      <p class="font-inter text-xs text-white/20">Слава Україні!</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════ SCRIPTS ══════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  // Navbar
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('glass-nav', window.scrollY > 30);
+  }, { passive: true });
+
+  // Burger
+  const burger  = document.getElementById('burger');
+  const mobMenu = document.getElementById('mob-menu');
+  burger.addEventListener('click', () => {
+    const open = mobMenu.classList.toggle('hidden');
+    mobMenu.classList.toggle('flex', !open);
+    burger.setAttribute('aria-expanded', String(!open));
+    document.body.style.overflow = open ? '' : 'hidden';
+  });
+  document.querySelectorAll('.mob-lnk').forEach(l => l.addEventListener('click', () => {
+    mobMenu.classList.add('hidden');
+    mobMenu.classList.remove('flex');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }));
+
+  // Reveal
+  const revObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); revObs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal, .reveal-l, .reveal-r').forEach(el => revObs.observe(el));
+
+  // Swiper
+  const swiper = new Swiper('.mainSwiper', {
+    loop: true,
+    spaceBetween: 24,
+    autoplay: { delay: 4500, disableOnInteraction: false, pauseOnMouseEnter: true },
+    speed: 900,
+    pagination: { el: '.swiper-pagination', clickable: true },
+    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+    a11y: { prevSlideMessage: 'Попередній слайд', nextSlideMessage: 'Наступний слайд' },
+    breakpoints: {
+    0: {
+      slidesPerView: 1
+    },
+    768: {
+      slidesPerView: 2
+    },
+    1024: {
+      slidesPerView: 3
+    }
+  }
+  });
+
+  // Form
+  document.getElementById('f-submit').addEventListener('click', function(e) {
+    e.preventDefault();
+    const name  = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    if (!name || !email) { alert("Будь ласка, заповніть ім'я та email."); return; }
+    const orig = this.innerHTML;
+    this.textContent = 'Надіслано!';
+    this.style.cssText = 'background:#22c55e;box-shadow:0 0 28px rgba(34,197,94,0.3)';
+    setTimeout(() => { this.innerHTML = orig; this.style.cssText = ''; }, 3000);
+  });
+</script>
+</body>
+</html>
